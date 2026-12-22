@@ -53,12 +53,12 @@
       <div class="game-screen">
         <div class="game-placeholder">
           <div class="game-emblem"><span>TC</span></div>
-          <span class="play-status">ENTRADA AUTOMÁTICA PLANEADA</span>
+          <span class="play-status">SESSÃO DE CONVIDADO · PRIMEIRA ETAPA</span>
           <h2>A tua personagem espera por ti</h2>
           <p>Ao entrar, o servidor irá criar uma personagem temporária de nível 200, atribuir-lhe uma das duas equipas e entregar o equipamento inicial. Não precisas de criar conta nem escolher personagem.</p>
           <div class="guest-features"><span>Nível 200</span><span>Red ou Blue</span><span>Equipamento inicial</span></div>
           <div class="play-actions">
-            <button class="play-disabled" type="button" disabled aria-disabled="true">JOGAR COMO CONVIDADO · EM BREVE</button>
+            <button class="button button-gold" id="guest-play" type="button">JOGAR COMO CONVIDADO <span>→</span></button>
             <a class="play-secondary" href="worlds.html">Ver mundos</a>
           </div>
         </div>
@@ -67,6 +67,6 @@
     <p class="play-disclaimer">Esta é a primeira etapa visual do acesso de convidado. O botão só será ativado quando instalarmos o servidor, o sistema de sessões temporárias e o cliente WebSocket do jogo. Ainda não é possível jogar nesta página.</p>
   </main>
   <footer class="footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">TC</span><span class="brand-name">TIBIA <b>CLASSIC</b><small>ADVENTURE AWAITS</small></span></a><p>Projeto independente, inspirado nos MMORPGs clássicos. Não afiliado à CipSoft GmbH nem ao Tibia oficial.</p><span>© 2026 TIBIA CLASSIC · TODOS OS DIREITOS RESERVADOS</span></footer>
-  <script src="script.js"></script>
+  <script src="script.js"></script>\n  <script src="api-config.js"></script>\n  <script src="guest.js"></script>
 </body>
 </html>
