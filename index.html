@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="Tibia Classic — um mundo de aventura, exploração e nostalgia.">
+  <title>Tibia Classic — A aventura continua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-line"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Tibia Classic início">
+      <span class="brand-mark">TC</span>
+      <span class="brand-name">TIBIA <b>CLASSIC</b><small>ADVENTURE AWAITS</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main-nav">
+      <a class="active" href="#inicio">Início</a>
+      <a href="#mundo">O mundo</a>
+      <a href="#noticias">Notícias</a>
+      <a href="#conta">Conta</a>
+    </nav>
+    <a class="header-button" href="#conta">Criar conta <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> UM MUNDO À TUA ESPERA</p>
+        <h1>A LENDA<br><em>COMEÇA</em><br>AQUI.</h1>
+        <p class="hero-copy">Explora terras desconhecidas, enfrenta criaturas perigosas e escreve a tua própria história.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#conta">A tua aventura começa <span>→</span></a>
+          <a class="text-link" href="#mundo">Descobrir o mundo <span>↓</span></a>
+        </div>
+        <div class="hero-note"><span class="pulse"></span> UM NOVO MUNDO ESTÁ A SER PREPARADO</div>
+      </div>
+      <div class="hero-caption">EXPLORE · FIGHT · SURVIVE</div>
+    </section>
+
+    <section class="status-strip" aria-label="Estado do servidor">
+      <div class="status-item"><span class="status-dot"></span><div><small>ESTADO DO SERVIDOR</small><strong id="server-status">A verificar...</strong></div></div>
+      <div class="status-item"><div><small>VERSÃO</small><strong>10.98</strong></div></div>
+      <div class="status-item"><div><small>MUNDO</small><strong>Tibia Classic</strong></div></div>
+      <div class="status-item"><div><small>JOGA À TUA MANEIRA</small><strong>Explora sem limites</strong></div></div>
+    </section>
+
+    <section class="intro section-wrap" id="mundo">
+      <div class="section-kicker">01 — O MUNDO</div>
+      <div class="intro-grid">
+        <div><h2>Mais do que um jogo.<br><em>Uma aventura.</em></h2></div>
+        <div class="intro-text"><p>Prepara o teu equipamento, reúne os teus companheiros e parte à descoberta. Há caminhos por explorar, perigos à espreita e histórias à espera de serem vividas.</p><p class="muted">Uma experiência inspirada na nostalgia dos mundos clássicos, com uma apresentação renovada.</p></div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">⚔</span><small>01 / COMBATE</small><h3>Enfrenta o desconhecido</h3><p>Prepara as tuas armas e prova o teu valor contra criaturas espalhadas pelo mundo.</p></article>
+        <article class="feature-card"><span class="feature-icon">⌖</span><small>02 / EXPLORAÇÃO</small><h3>Descobre novos lugares</h3><p>Segue caminhos antigos, encontra segredos e aventura-te para além da cidade.</p></article>
+        <article class="feature-card"><span class="feature-icon">♜</span><small>03 / COMUNIDADE</small><h3>A aventura é melhor juntos</h3><p>Conhece outros jogadores e constrói a tua jornada com novos companheiros.</p></article>
+      </div>
+    </section>
+
+    <section class="quote-band"><p>“A coragem não se mede pelo caminho que conheces,<br>mas pelos passos que dás no desconhecido.”</p><span>— CRÓNICAS DO MUNDO</span></section>
+
+    <section class="news section-wrap" id="noticias">
+      <div class="section-heading"><div><div class="section-kicker">02 — ÚLTIMAS NOVIDADES</div><h2>Diário de <em>aventura</em></h2></div><span class="coming">NOVAS CRÓNICAS EM BREVE</span></div>
+      <div class="news-card"><div class="news-date">22 <small>DEZ · 2026</small></div><div><span class="tag">DESENVOLVIMENTO</span><h3>O mundo está a ganhar forma</h3><p>Estamos a preparar o portal e os próximos passos para abrir as portas desta aventura.</p></div><span class="news-arrow">↗</span></div>
+    </section>
+
+    <section class="account-section" id="conta">
+      <div class="account-bg"></div>
+      <div class="account-inner">
+        <div class="section-kicker">03 — JUNTA-TE À AVENTURA</div>
+        <h2>O teu próximo capítulo<br>começa <em>agora.</em></h2>
+        <p class="account-lead">Cria a tua conta e prepara-te para entrar num mundo de possibilidades.</p>
+        <div class="account-panel">
+          <div class="tabs"><button class="tab active" data-tab="register">Criar conta</button><button class="tab" data-tab="login">Iniciar sessão</button></div>
+          <form id="account-form">
+            <label for="email">Email</label><input id="email" type="email" placeholder="O teu endereço de email" required>
+            <label for="password">Palavra-passe</label><input id="password" type="password" placeholder="A tua palavra-passe" minlength="8" required>
+            <button class="button button-gold submit-button" type="submit" id="submit-label">Criar conta <span>→</span></button>
+            <p class="form-message" id="form-message" role="status">O registo estará disponível quando o sistema de contas for ligado ao servidor.</p>
+          </form>
+          <div class="social-placeholder"><span></span> REGISTO COM GOOGLE / DISCORD EM BREVE <span></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">TC</span><span class="brand-name">TIBIA <b>CLASSIC</b><small>ADVENTURE AWAITS</small></span></a><p>Um projeto independente, inspirado nos MMORPGs clássicos. Não afiliado à CipSoft GmbH nem ao Tibia oficial.</p><span>© 2026 TIBIA CLASSIC · TODOS OS DIREITOS RESERVADOS</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
