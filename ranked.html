@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="Tibia Classic Ranked — modo competitivo MOBA 5 contra 5.">
+  <title>Ranked 5v5 — Tibia Classic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ranked.css">
+</head>
+<body>
+  <div class="top-line"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">TC</span><span class="brand-name">TIBIA <b>CLASSIC</b><small>ADVENTURE AWAITS</small></span></a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main-nav"><a href="index.html">Início</a><a href="worlds.html">Mundos</a><a href="play.html">Jogar</a><a class="active" href="ranked.html">Ranked 5v5</a><a href="account.html">Conta</a></nav>
+    <a class="header-button" href="play.html">Entrar <span>↗</span></a>
+  </header>
+  <main class="ranked-page">
+    <section class="ranked-hero">
+      <div class="section-kicker">TIBIA CLASSIC · COMPETITIVO</div>
+      <h1>RANKED <em>5V5</em></h1>
+      <p>Reúne a tua equipa, domina as três rotas e destrói o Cristal Ancestral inimigo.</p>
+      <div class="ranked-tags"><span>10 JOGADORES</span><span>30 MINUTOS</span><span>NÍVEIS 1–20</span><span>RED VS BLUE</span></div>
+    </section>
+
+    <section class="ranked-layout">
+      <div class="ranked-main-column">
+        <article class="ranked-panel">
+          <div class="panel-heading"><div><span class="section-kicker">01 — CAMPO DE BATALHA</span><h2>Mapa das <em>Três Rotas</em></h2></div><span class="map-label">ESQUEMA DE JOGO</span></div>
+          <div class="battle-map" role="img" aria-label="Mapa conceptual com três rotas, selva, bases Red e Blue">
+            <div class="map-jungle jungle-top">SELVA NORTE <span>✦ BOSS</span></div>
+            <div class="map-jungle jungle-bottom">SELVA SUL <span>✦ BOSS</span></div>
+            <div class="map-base base-red"><b>RED</b><span>CRISTAL</span></div>
+            <div class="map-base base-blue"><b>BLUE</b><span>CRISTAL</span></div>
+            <div class="map-lane lane-top"><span>TOP</span><i></i></div>
+            <div class="map-lane lane-mid"><span>MID</span><i></i></div>
+            <div class="map-lane lane-bot"><span>BOT</span><i></i></div>
+            <div class="map-river">RIO CENTRAL</div>
+            <div class="map-tower tower-r1">I</div><div class="map-tower tower-r2">II</div>
+            <div class="map-tower tower-b1">II</div><div class="map-tower tower-b2">I</div>
+          </div>
+          <div class="map-legend"><span><i class="legend-red"></i> Base Red</span><span><i class="legend-blue"></i> Base Blue</span><span><i class="legend-gold"></i> Torres</span><span>✦ Objetivos da selva</span></div>
+          <p class="panel-note">Mapa conceptual inicial. As rotas, torres, criaturas e cristais serão ligados ao servidor de jogo numa fase posterior.</p>
+        </article>
+
+        <article class="ranked-panel">
+          <div class="panel-heading"><div><span class="section-kicker">02 — COMPOSIÇÃO</span><h2>Escolhe a tua <em>classe</em></h2></div><span class="map-label">1 DE CADA CLASSE POR EQUIPA</span></div>
+          <div class="team-switch" role="group" aria-label="Escolher equipa">
+            <button class="team-tab active red-tab" data-team="red">RED TEAM</button>
+            <button class="team-tab blue-tab" data-team="blue">BLUE TEAM</button>
+          </div>
+          <div class="class-grid" id="class-grid">
+            <button class="class-card" data-class="Knight"><span class="class-symbol">♜</span><b>Knight</b><small>RESISTÊNCIA · LINHA DA FRENTE</small></button>
+            <button class="class-card" data-class="Paladin"><span class="class-symbol">➶</span><b>Paladin</b><small>ALCANCE · DANO FÍSICO</small></button>
+            <button class="class-card" data-class="Sorcerer"><span class="class-symbol">✧</span><b>Sorcerer</b><small>MAGIA · DANO EM ÁREA</small></button>
+            <button class="class-card" data-class="Druid"><span class="class-symbol">❋</span><b>Druid</b><small>CURA · CONTROLO</small></button>
+            <button class="class-card" data-class="Assassin"><span class="class-symbol">⚔</span><b>Assassin</b><small>MOBILIDADE · EXPLOSÃO</small></button>
+          </div>
+          <div class="team-rosters">
+            <div class="roster roster-red"><h3>RED TEAM <span id="red-count">0/5</span></h3><ol id="red-roster"><li>À espera de jogador...</li><li>À espera de jogador...</li><li>À espera de jogador...</li><li>À espera de jogador...</li><li>À espera de jogador...</li></ol></div>
+            <div class="roster roster-blue"><h3>BLUE TEAM <span id="blue-count">0/5</span></h3><ol id="blue-roster"><li>À espera de jogador...</li><li>À espera de jogador...</li><li>À espera de jogador...</li><li>À espera de jogador...</li><li>À espera de jogador...</li></ol></div>
+          </div>
+          <p class="selection-message" id="selection-message" role="status">Escolhe uma classe para adicionar um jogador de demonstração à equipa selecionada.</p>
+        </article>
+      </div>
+
+      <aside class="ranked-side">
+        <article class="ranked-panel queue-panel">
+          <span class="section-kicker">03 — FILA COMPETITIVA</span><h2>Entra na <em>Ranked</em></h2>
+          <div class="queue-emblem">⚔</div>
+          <div class="queue-stat"><span>FORMATO</span><b>5 contra 5</b></div>
+          <div class="queue-stat"><span>DURAÇÃO MÁXIMA</span><b>30 minutos</b></div>
+          <div class="queue-stat"><span>PROGRESSÃO</span><b>Nível 1 → 20</b></div>
+          <div class="queue-stat"><span>CONDIÇÃO DE VITÓRIA</span><b>Destruir o cristal</b></div>
+          <button class="button button-gold queue-button" id="queue-button" type="button">ENTRAR NA FILA <span>→</span></button>
+          <p class="queue-message" id="queue-message" role="status">Protótipo visual: a fila online ainda não está ligada.</p>
+        </article>
+        <article class="ranked-panel rules-panel">
+          <span class="section-kicker">REGRAS DA PARTIDA</span><h2>O caminho para a <em>vitória</em></h2>
+          <ul><li>10 jogadores, duas equipas de cinco.</li><li>Uma escolha de cada classe por equipa.</li><li>Todos começam no nível 1 e evoluem até ao nível 20.</li><li>Ouro e equipamento temporário durante a partida.</li><li>Torres protegem as bases e as rotas.</li><li>Destruir o Cristal Ancestral termina o jogo.</li><li>Ao fim de 30 minutos, aplica-se o desempate por estruturas destruídas; persistindo empate, há prolongamento.</li></ul>
+        </article>
+      </aside>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">TC</span><span class="brand-name">TIBIA <b>CLASSIC</b><small>ADVENTURE AWAITS</small></span></a><p>Projeto independente, inspirado nos MMORPGs clássicos. Não afiliado à CipSoft GmbH nem ao Tibia oficial.</p><span>© 2026 TIBIA CLASSIC · TODOS OS DIREITOS RESERVADOS</span></footer>
+  <script src="script.js"></script><script src="ranked.js"></script>
+</body></html>
