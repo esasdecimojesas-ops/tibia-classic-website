@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="Cria a tua conta Tibia Classic e prepara a tua aventura.">
+  <title>Criar Conta — Tibia Classic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="account.css">
+</head>
+<body class="account-page">
+  <div class="top-line"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Tibia Classic início">
+      <span class="brand-mark">TC</span>
+      <span class="brand-name">TIBIA <b>CLASSIC</b><small>ADVENTURE AWAITS</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main-nav">
+      <a href="index.html">Início</a><a href="index.html#mundo">O mundo</a><a href="index.html#noticias">Notícias</a><a class="active" href="account.html">Conta</a>
+    </nav>
+    <a class="header-button" href="index.html">Voltar ao início <span>↗</span></a>
+  </header>
+
+  <main class="account-main">
+    <div class="account-crumb"><a href="index.html">INÍCIO</a><span>›</span> CONTA DE JOGADOR</div>
+    <div class="account-page-heading"><div class="section-kicker">TIBIA CLASSIC · REGISTO DE JOGADOR</div><h1>Cria a tua <em>conta</em></h1><p>O primeiro passo para uma nova aventura começa aqui.</p></div>
+    <div class="classic-layout">
+      <aside class="classic-side">
+        <div class="side-title">Bem-vindo, aventureiro</div>
+        <div class="side-art" role="img" aria-label="Paisagem medieval de fantasia"></div>
+        <p>Prepara o teu nome, escolhe a tua palavra-passe e junta-te à comunidade Tibia Classic.</p>
+        <div class="side-rule"></div>
+        <div class="side-tip"><span>✦</span><div><b>Uma conta.</b><br>As tuas futuras personagens e aventuras num só lugar.</div></div>
+        <div class="side-tip"><span>⚔</span><div><b>Um mundo por descobrir.</b><br>Explora, combate e cria a tua própria história.</div></div>
+      </aside>
+
+      <section class="classic-form-wrap">
+        <div class="classic-panel-heading"><span>✥</span> CRIAR NOVA CONTA <span>✥</span></div>
+        <div class="classic-form-inner">
+          <div class="classic-notice"><b>Nota:</b> o sistema de registo está em preparação. Este formulário ainda não cria contas nem envia dados.</div>
+          <form id="register-form">
+            <label for="account-name">Nome de conta</label>
+            <input id="account-name" name="account-name" type="text" minlength="3" maxlength="24" autocomplete="username" placeholder="Escolhe um nome de conta" required>
+            <small class="field-help">Entre 3 e 24 caracteres.</small>
+            <label for="register-email">Endereço de email</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" placeholder="nome@exemplo.com" required>
+            <label for="register-password">Palavra-passe</label>
+            <input id="register-password" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Pelo menos 8 caracteres" required>
+            <label for="confirm-password">Confirmar palavra-passe</label>
+            <input id="confirm-password" name="confirm-password" type="password" minlength="8" autocomplete="new-password" placeholder="Escreve novamente a palavra-passe" required>
+            <label class="terms-row"><input type="checkbox" id="accept-terms" required><span>Compreendo que o registo ainda não está ativo.</span></label>
+            <button class="classic-submit" type="submit">CRIAR CONTA <span>➜</span></button>
+            <p id="register-message" class="register-message" role="status">O registo será ativado quando a ligação segura ao servidor estiver pronta.</p>
+          </form>
+          <div class="classic-login">Já tens conta? <a href="#" aria-disabled="true" id="login-coming">O início de sessão estará disponível em breve.</a></div>
+        </div>
+      </section>
+    </div>
+    <div class="account-footnote">TIBIA CLASSIC · UM PROJETO INDEPENDENTE INSPIRADO NOS MMORPGS CLÁSSICOS</div>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">TC</span><span class="brand-name">TIBIA <b>CLASSIC</b><small>ADVENTURE AWAITS</small></span></a><p>Projeto independente, não afiliado à CipSoft GmbH nem ao Tibia oficial.</p><span>© 2026 TIBIA CLASSIC · TODOS OS DIREITOS RESERVADOS</span></footer>
+  <script src="script.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>
