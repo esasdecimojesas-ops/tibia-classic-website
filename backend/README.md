@@ -1,15 +1,25 @@
 # Backend do Tibia Classic
 
-O site atual está no GitHub Pages e é apenas frontend. Esta pasta documenta a preparação do backend; ainda não existe uma API de autenticação publicada ou ligada ao MariaDB.
+O site estático continua publicado no GitHub Pages. Esta pasta contém agora uma primeira API Node.js para criar sessões temporárias de convidados.
 
-## Requisitos para ativar Facebook Login
+## API de convidados
 
-1. Alojamento com PHP suportado (ou outro runtime de servidor) e HTTPS.
-2. App ID e App Secret da aplicação Meta guardados como variáveis de ambiente no alojamento.
-3. URI de retorno OAuth fixo e igual no painel Meta e no servidor.
-4. Implementação no servidor com `state` aleatório e validado, troca do código OAuth no servidor e validação da resposta da Meta.
-5. Política de associação de identidade Facebook à conta de jogo, sem recolher nem guardar a palavra-passe Facebook.
+- `GET /health`: estado da API.
+- `POST /api/guest`: cria uma sessão temporária, personagem nível 200 e equipa Red/Blue.
+- `GET /api/guest/me`: consulta a sessão através de `Authorization: Bearer <sessionToken>`.
 
-O ficheiro `.env.example` contém apenas nomes de variáveis e valores ilustrativos. Não contém segredos reais.
+As sessões são mantidas em memória e expiram após duas horas. Reiniciar o processo elimina as sessões. Esta versão é um protótipo técnico e ainda não guarda progresso.
 
-**Não apontar o backend à base de dados de produção nem expor MariaDB à Internet durante os testes iniciais.**
+## Publicação
+
+Existe um ficheiro `render.yaml` na raiz para preparar a publicação num serviço Render. Consulta [DEPLOY.md](DEPLOY.md).
+
+## Limitação importante
+
+A API de convidados não é o servidor MMORPG. Ainda faltam o servidor de jogo, o mapa/dados do mundo, o protocolo de comunicação e o cliente web compatível. A resposta da API indica explicitamente `game.connected: false` até essa integração existir.
+
+## Facebook Login
+
+O login Facebook não está implementado. Quando for necessário, será preciso implementar OAuth no servidor, validar `state`, trocar o código no backend e nunca recolher a palavra-passe Facebook.
+
+Não ligar esta API a uma base de dados de produção nem expor MariaDB à Internet durante os testes iniciais.
