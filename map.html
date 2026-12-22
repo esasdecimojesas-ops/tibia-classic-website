@@ -42,8 +42,8 @@ for(let y=10;y<45;y+=4){set(8,y,'tree');set(61,y,'tree')}
  // pequenas zonas verdes fora da praça
 for(let y=12;y<45;y++)for(let x=21;x<27;x++)if((x+y)%3===0)set(x,y,'grass');
  // NPCs
-npcs.push({x:33,y:13,name:'Priest',role:'sacerdote',line:'Que o Eterno guie os teus passos. Recupera aqui as tuas forças.'},{x:16,y:21,name:'Argrim',role:'ferreiro',line:'Precisas de uma espada ou escudo? Ainda estou a preparar a minha loja.'},{x:47,y:21,name:'Lina',role:'mercadora',line:'Tenho mantimentos para viajantes. Traz algumas moedas quando a loja abrir.'},{x:17,y:34,name:'Tavern Keeper',role:'estalajadeiro',line:'Entra, viajante. Ouve os rumores das estradas e descansa um pouco.'},{x:48,y:34,name:'Mira',role:'maga',line:'A magia exige estudo e paciência. Um dia poderás aprender feitiços aqui.'});
-creatures.push({x:57,y:40,hp:40,alive:true,name:'Rat'});
+npcs.push({x:33,y:19,name:'Priest',role:'sacerdote',line:'Que o Eterno guie os teus passos. Recupera aqui as tuas forças.'},{x:17,y:26,name:'Argrim',role:'ferreiro',line:'Precisas de uma espada ou escudo? Ainda estou a preparar a minha loja.'},{x:47,y:26,name:'Lina',role:'mercadora',line:'Tenho mantimentos para viajantes. Traz algumas moedas quando a loja abrir.'},{x:17,y:40,name:'Tavern Keeper',role:'estalajadeiro',line:'Entra, viajante. Ouve os rumores das estradas e descansa um pouco.'},{x:49,y:40,name:'Mira',role:'maga',line:'A magia exige estudo e paciência. Um dia poderás aprender feitiços aqui.'});
+creatures.push({x:35,y:52,hp:40,alive:true,name:'Rat'});
 let player={x:33,y:27,dir:2,hp:185,gold:25},camera={x:0,y:0},lastMove=0,keys={},xp=420,level=8;
 const colors={grass:'#42613a',road:'#8b8064',stone:'#aaa084',floor:'#75664b',wall:'#51432f',door:'#a47b42',water:'#426c78',tree:'#294a2d'};
 function tile(x,y){return tiles[y]?.[x]||'grass'}
