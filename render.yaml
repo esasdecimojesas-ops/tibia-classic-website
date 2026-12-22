@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tibia-classic-guest-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://esasdecimojesas-ops.github.io
+      - key: MAX_ACTIVE_GUESTS
+        value: "200"
