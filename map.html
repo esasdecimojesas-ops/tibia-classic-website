@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campo de Batalha — Tibia Classic</title>
+<style>
+:root{color-scheme:dark;--gold:#d5b36a;--panel:#171912}*{box-sizing:border-box}body{margin:0;background:#10130f;color:#eee;font-family:Inter,Arial,sans-serif}.top{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;background:#171912;border-bottom:1px solid #55452b;gap:12px;flex-wrap:wrap}.brand{font-family:Georgia,serif;letter-spacing:2px;color:#e5c783;font-weight:bold}.top a{color:#e5c783;text-decoration:none}.hud{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pill{padding:7px 11px;background:#24271e;border:1px solid #4a4937;border-radius:6px;font-size:13px}.pill b{color:#e6c77e}.wrap{max-width:1250px;margin:auto;padding:16px}.help{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px;color:#c9c5b7;font-size:13px}.help strong{color:#e7ca83}canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#253c2b;border:2px solid #75603b;border-radius:8px;box-shadow:0 12px 40px #0009;touch-action:none}.bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:#a9aa9b;font-size:12px}.bar{height:8px;width:120px;background:#4b2222;border-radius:8px;overflow:hidden;display:inline-block;vertical-align:middle}.bar i{display:block;height:100%;background:#c84b42;width:100%}button{background:#5b4324;color:#fff0c8;border:1px solid #b18b4d;padding:8px 13px;border-radius:5px;cursor:pointer}button:hover{background:#76582e}@media(max-width:600px){.wrap{padding:8px}.top{padding:10px}.help{font-size:12px}}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="ranked.html">TIBIA CLASSIC · RANKED 5V5</a><div class="hud"><span class="pill">EQUIPA <b>RED</b></span><span class="pill">NÍVEL <b id="level">1</b></span><span class="pill">VIDA <span class="bar"><i id="hpbar"></i></span> <b id="hp">100</b></span><button id="reset">Recomeçar</button></div></header>
+<main class="wrap"><div class="help"><span><strong>W A S D</strong> mover · <strong>ESPAÇO</strong> atacar · <strong>SHIFT</strong> correr</span><span id="status">Explora o mapa e aproxima-te dos alvos vermelhos.</span></div><canvas id="game" width="1600" height="1000" aria-label="Mapa jogável top-down"></canvas><div class="bottom"><span>Protótipo local para um jogador — ainda sem servidor ou outros jogadores online.</span><span>Destrói os guardas de treino para ganhar experiência.</span></div></main>
+<script>
+(()=>{const c=document.getElementById('game'),ctx=c.getContext('2d'),W=c.width,H=c.height;let keys={},player,targets,xp=0,level=1,last=0,attack=0;
+const obstacles=[...Array.from({length:34},(_,i)=>({x:260+(i*173)%1080,y:100+(i*137)%800,r:18+(i*7)%16,type:i%3?'tree':'rock'})),{x:800,y:500,r:0,type:'none'}];
+function reset(){player={x:240,y:500,r:17,hp:100,face:0};targets=[{x:1320,y:500,hp:60,max:60,alive:true},{x:1120,y:300,hp:60,max:60,alive:true},{x:1120,y:700,hp:60,max:60,alive:true},{x:900,y:500,hp:60,max:60,alive:true}];xp=0;level=1;document.getElementById('status').textContent='Explora o mapa e aproxima-te dos alvos vermelhos.';updateHud()}
+function updateHud(){document.getElementById('level').textContent=level;document.getElementById('hp').textContent=player.hp;document.getElementById('hpbar').style.width=player.hp+'%'}
+function lane(y){ctx.beginPath();ctx.moveTo(140,y);ctx.lineTo(1460,y);ctx.strokeStyle='#b9a477';ctx.lineWidth=82;ctx.stroke();ctx.strokeStyle='#76684d';ctx.lineWidth=3;ctx.setLineDash([22,20]);ctx.stroke();ctx.setLineDash([])}
+function drawTree(x,y,r){ctx.fillStyle='#18291d';ctx.beginPath();ctx.ellipse(x+5,y+8,r*1.1,r*.8,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#31573a';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#66845a';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#6b5030';ctx.fillRect(x-4,y+5,8,14)}
+function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#294331';ctx.fillRect(0,0,W,H);
+for(let i=0;i<90;i++){let x=(i*197)%W,y=(i*113)%H;ctx.fillStyle=i%2?'#304b35':'#263e2e';ctx.fillRect(x,y,30,18)}
+// river
+ctx.fillStyle='#315b69';ctx.beginPath();ctx.moveTo(720,0);ctx.bezierCurveTo(900,240,650,420,850,600);ctx.bezierCurveTo(1020,780,730,900,850,1000);ctx.lineTo(950,1000);ctx.bezierCurveTo(830,850,1120,760,940,570);ctx.bezierCurveTo(750,390,1000,220,820,0);ctx.fill();
+// lanes
+lane(180);lane(500);lane(820);ctx.fillStyle='#e2d0a1';ctx.font='bold 22px Arial';ctx.fillText('TOP LANE',90,110);ctx.fillText('MID LANE',90,430);ctx.fillText('BOT LANE',90,750);
+ctx.fillStyle='#1b3423';ctx.fillRect(50,350,240,300);ctx.fillStyle='#2e2020';ctx.fillRect(1310,350,240,300);
+ctx.fillStyle='#c94d40';ctx.fillRect(95,440,120,120);ctx.fillStyle='#efb7a5';ctx.font='bold 18px Arial';ctx.fillText('BASE RED',105,425);ctx.fillStyle='#477dc2';ctx.fillRect(1385,440,120,120);ctx.fillStyle='#b8d7f0';ctx.fillText('BASE BLUE',1380,425);
+ctx.fillStyle='#e7c77d';ctx.font='bold 25px Georgia';ctx.fillText('CRISTAL',112,510);ctx.fillText('CRISTAL',1400,510);
+// jungle regions
+ctx.fillStyle='#1c3224';ctx.fillRect(430,250,730,190);ctx.fillRect(430,570,730,190);ctx.fillStyle='#a8bd87';ctx.font='bold 20px Arial';ctx.fillText('SELVA NORTE',690,280);ctx.fillText('SELVA SUL',700,740);
+for(const o of obstacles)if(o.type!=='none')drawTree(o.x,o.y,o.r);
+// towers
+for(const x of [430,760,1080])for(const y of [180,500,820]){ctx.fillStyle='#b9a36c';ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();ctx.fillStyle='#5b4b32';ctx.fillRect(x-8,y-8,16,16)}
+// targets
+for(const t of targets)if(t.alive){ctx.fillStyle='#8c3431';ctx.beginPath();ctx.arc(t.x,t.y,20,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#f0a08a';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#271b18';ctx.fillRect(t.x-25,t.y-34,50,6);ctx.fillStyle='#d74b42';ctx.fillRect(t.x-25,t.y-34,50*t.hp/t.max,6)}
+// player
+ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.face);ctx.fillStyle='#d7c18d';ctx.beginPath();ctx.arc(0,0,player.r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#4d3525';ctx.lineWidth=4;ctx.stroke();ctx.fillStyle='#4e668b';ctx.fillRect(-10,-5,20,16);ctx.fillStyle='#f2dfb5';ctx.fillRect(7,-4,18,5);ctx.restore();
+ctx.fillStyle='#fff';ctx.font='14px Arial';ctx.fillText('TU',player.x-9,player.y-27);
+}
+function blocked(x,y){if(x<65||x>1535||y<35||y>965)return true;for(const o of obstacles){if(o.type==='none')continue;if(Math.hypot(x-o.x,y-o.y)<o.r+player.r-3)return true}return false}
+function tick(ts){let dt=Math.min((ts-last)/1000||0,.04);last=ts;let dx=(keys.d?1:0)-(keys.a?1:0),dy=(keys.s?1:0)-(keys.w?1:0);if(dx||dy){let l=Math.hypot(dx,dy);dx/=l;dy/=l;player.face=Math.atan2(dy,dx);let speed=keys.Shift?300:205,nx=player.x+dx*speed*dt,ny=player.y+dy*speed*dt;if(!blocked(nx,player.y))player.x=nx;if(!blocked(player.x,ny))player.y=ny}
+if(attack>0)attack-=dt;draw();requestAnimationFrame(tick)}
+function hit(){if(attack>0)return;attack=.35;let t=targets.filter(t=>t.alive&&Math.hypot(t.x-player.x,t.y-player.y)<85).sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y))[0];if(!t){document.getElementById('status').textContent='Não há alvo ao alcance. Aproxima-te de um guarda vermelho.';return}t.hp-=25;if(t.hp<=0){t.alive=false;xp+=50;level=Math.min(20,1+Math.floor(xp/100));document.getElementById('status').textContent='Alvo derrotado! +50 XP. Continua a explorar.'}else document.getElementById('status').textContent='Acertaste no guarda de treino!';updateHud()}
+window.addEventListener('keydown',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=true;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();if(e.code==='Space')hit()});window.addEventListener('keyup',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false});document.getElementById('reset').onclick=reset;reset();requestAnimationFrame(tick)})();
+</script></body></html>
