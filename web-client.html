@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11100d">
-  <meta name="description" content="Cliente web do Tibia Classic, preparado para ligação ao servidor TFS.">
+  <meta name="description" content="Cliente web do Tibia Classic, preparado para OTClient Redemption e TFS.">
   <title>Jogar no Browser — Tibia Classic</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,32 +13,41 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html"><span class="crest">TC</span><span>TIBIA <b>CLASSIC</b><small>WEB ADVENTURE</small></span></a>
-    <div class="top-actions"><span class="connection"><i id="connection-dot"></i><span id="connection-label">CLIENTE DESCONECTADO</span></span><a href="index.html">VOLTAR AO SITE</a></div>
+    <div class="top-actions"><span class="connection"><i id="connection-dot"></i><span id="connection-label">CLIENTE WEB DISPONÍVEL</span></span><a href="index.html">VOLTAR AO SITE</a></div>
   </header>
   <main class="layout">
     <section class="game-column">
-      <div class="game-title"><div><small>CLIENTE DE JOGO · BROWSER</small><h1>Entra no <em>mundo.</em></h1></div><span class="version">TFS · WEB CLIENT</span></div>
+      <div class="game-title"><div><small>CLIENTE DE JOGO · BROWSER</small><h1>Entra no <em>mundo.</em></h1></div><span class="version">OTCLIENT REDEMPTION</span></div>
       <div class="game-frame">
-        <div class="frame-bar"><span><i></i><i></i><i></i> TIBIA CLASSIC</span><span id="engine-state">A AGUARDAR MOTOR WEB</span></div>
+        <div class="frame-bar"><span><i></i><i></i><i></i> TIBIA CLASSIC</span><span id="engine-state">MOTOR WEB EXTERNO</span></div>
         <div id="client-stage" class="client-stage">
           <div class="loading-mark">TC</div>
-          <h2>O portal está a ser preparado</h2>
-          <p>Esta página é a entrada do cliente web. O motor OTClient Web e a ligação segura ao servidor TFS ainda precisam de ser instalados e configurados.</p>
-          <div class="setup-steps">
-            <div><b>01</b><span>Motor WebAssembly</span><small>Cliente OTClient compilado para browser</small></div>
-            <div><b>02</b><span>Ligação segura</span><small>WebSocket (WSS) até ao servidor</small></div>
-            <div><b>03</b><span>Mundo TFS</span><small>Servidor e base de dados online</small></div>
+          <h2>O cliente web já existe</h2>
+          <p>Vamos utilizar o OTClient Redemption Web, uma versão do OTClient adaptada para navegadores. Suporta WebGL2 e ligações WebSocket a servidores Open Tibia.</p>
+          <div class="compatibility">
+            <span class="compat-tag">TFS 1.6 · PROTOCOLO 13.10</span>
+            <span class="compat-tag">WEBGL2</span>
+            <span class="compat-tag">WSS / HTTPS</span>
           </div>
-          <p class="notice" id="client-message" role="status">Ainda não existe uma sessão de jogo ativa. Não introduzas palavras-passe nesta página.</p>
+          <div class="client-actions">
+            <a class="launch-button" href="https://webclient.otarchive.com/" target="_blank" rel="noopener noreferrer">ABRIR OTCLIENT WEB <span>↗</span></a>
+            <a class="demo-link" href="https://demo.otarchive.com/" target="_blank" rel="noopener noreferrer">Experimentar demonstração sem assets</a>
+          </div>
+          <div class="setup-steps">
+            <div><b>01</b><span>Abrir o cliente</span><small>O OTClient Web abre numa nova janela.</small></div>
+            <div><b>02</b><span>Carregar pacote</span><small>É necessário um ZIP com os módulos e assets autorizados do cliente.</small></div>
+            <div><b>03</b><span>Ligar ao TFS</span><small>Depois configuramos o endereço do servidor e o proxy WSS.</small></div>
+          </div>
+          <p class="notice" id="client-message" role="status">A demonstração pública não inclui os gráficos do jogo. O nosso pacote e servidor ainda precisam de configuração.</p>
         </div>
       </div>
-      <div class="below-bar"><span>SEM INSTALAR UM CLIENTE NO TEU PC</span><span>CHROME · EDGE · FIREFOX*</span></div>
-      <p class="footnote">*A compatibilidade final depende da versão do motor OTClient Web. O jogo só ficará disponível depois de o cliente e o servidor estarem ligados.</p>
+      <div class="below-bar"><span>EXECUTADO NO NAVEGADOR</span><span>DESKTOP · TABLET · TELEMÓVEL*</span></div>
+      <p class="footnote">*A experiência final depende do desempenho do navegador, dos assets e da configuração do servidor. Não uses credenciais pessoais na demonstração pública.</p>
     </section>
     <aside class="side-panel">
-      <div class="panel-block"><small>ESTADO DO MUNDO</small><div class="server-state"><i></i><b id="server-state">Em preparação</b></div><p>O servidor TFS ainda não está publicado.</p></div>
-      <div class="panel-block"><small>ENTRADA RÁPIDA</small><h3>Jogar como convidado</h3><p>Quando o servidor estiver pronto, poderás entrar sem preencher um formulário. A personagem ficará associada a um token de convidado.</p><button id="guest-button" disabled>INDISPONÍVEL NESTA FASE</button></div>
-      <div class="panel-block"><small>PRÓXIMO PASSO</small><p>Instalar o motor web compatível com a versão escolhida do TFS e configurar o endpoint WSS.</p><a class="text-link" href="docs/otserver-tfs-web/README.md">Ver plano técnico ↗</a></div>
+      <div class="panel-block"><small>ESTADO DO MUNDO</small><div class="server-state"><i></i><b id="server-state">Servidor por configurar</b></div><p>O nosso TFS ainda não está publicado nem ligado ao cliente web.</p></div>
+      <div class="panel-block"><small>ENTRADA RÁPIDA</small><h3>Entrar como convidado</h3><p>Vamos ativar a entrada automática quando o TFS, a criação de contas e a persistência de personagens estiverem ligados.</p><button id="guest-button" disabled>EM DESENVOLVIMENTO</button></div>
+      <div class="panel-block"><small>DOCUMENTAÇÃO</small><p>Guia de integração, requisitos de HTTPS/WSS e próximos passos técnicos.</p><a class="text-link" href="docs/otserver-tfs-web/README.md">Ver plano técnico ↗</a></div>
     </aside>
   </main>
   <footer>© 2026 TIBIA CLASSIC · PROJETO INDEPENDENTE · NÃO AFILIADO À CIPSOFT GMBH</footer>
