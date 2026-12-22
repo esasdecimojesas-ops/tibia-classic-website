@@ -1,43 +1,43 @@
 # Tibia Classic — cliente web com TFS
 
-## Objetivo
+## Escolha técnica
 
-Abrir o jogo diretamente no navegador, sem instalar um cliente desktop. O servidor escolhido é The Forgotten Server (TFS); não é requisito manter o protocolo 7.4.
+O cliente escolhido é o **OTClient Redemption Web**, projeto OTClient adaptado para correr no navegador via WebGL2. A documentação do projeto explica o modo modular, a compilação WebAssembly e a ligação do browser ao servidor por WebSocket.
 
-## O que já foi criado
+A linha OTClient Redemption declara suporte ao protocolo do TFS 1.6 (13.10). A compatibilidade exata ainda deve ser validada com a versão e configuração do nosso servidor.
 
-- `web-client.html`: página de entrada do cliente web.
-- `web-client.css`: interface adaptável a desktop e telemóvel.
-- `web-client.js`: bootstrap que carrega um cliente web compilado quando este estiver configurado.
-- `web-client-config.js`: configuração pública, atualmente vazia.
-- `play.html`: ligação para abrir o novo cliente web.
+Referências:
+- https://github.com/mehah/otclient
+- https://github.com/OTArchive/otclient/wiki/Guia-%E2%80%90-OTClient-Redemption-Web
+- Cliente modular: https://webclient.otarchive.com/
+- Demonstração sem assets: https://demo.otarchive.com/
 
-## O que ainda falta para jogar
+## O que já foi ligado no nosso site
 
-Esta entrega é a estrutura da página, não um jogo já ligado. Para jogar de verdade, faltam:
+- `web-client.html` agora apresenta o cliente web real escolhido e liga ao OTClient Web modular.
+- Inclui acesso à demonstração pública.
+- Indica a compatibilidade pretendida TFS 1.6 / protocolo 13.10.
+- `web-client.js` não finge que o jogo está ligado; só mostra endpoint configurado quando existe WSS.
+- `web-client-config.js` reserva o endereço público WSS.
 
-1. Escolher e auditar uma distribuição OTClient Web compatível com a versão/protocolo do TFS.
-2. Compilar/obter os artefactos WebAssembly e os respetivos dados de cliente, com assets que tenhamos direito a utilizar.
-3. Configurar o servidor TFS e a base de dados MariaDB.
-4. Configurar um proxy WebSocket seguro (WSS) para encaminhar o tráfego do browser para o servidor de jogo.
-5. Configurar login/sessão de convidado e persistência de personagens.
-6. Testar com dois navegadores em máquinas diferentes, incluindo movimento, chat, combate, inventário e reconexão.
+## Limitação atual — ainda não é possível entrar no nosso mundo
 
-O browser não abre diretamente sockets TCP arbitrários. O cliente web precisa de um transporte WebSocket e de um bridge/proxy para o serviço de jogo. O site deve ser servido por HTTPS e a ligação do jogo por WSS.
+O cliente modular do OTArchive precisa de um ZIP com `init.lua`, pastas `data`, `modules` e os recursos do cliente. O pacote deve ser construído com uma versão compatível do OTClient Redemption e com assets que tenhamos direito a utilizar. A demo pública não inclui assets e não liga ao nosso servidor.
 
-## Configuração futura
+Para uma sessão real, também precisamos de:
+1. Servidor TFS 1.6 (ou outra versão TFS que escolhamos e validemos) e base de dados MariaDB.
+2. Conta/personagem de teste e mundo configurado.
+3. Proxy WebSocket seguro (WSS) encaminhando o tráfego para a porta de jogo TFS.
+4. HTTPS no site e TLS no endpoint do jogo.
+5. Headers CORS adequados no login/API e headers COOP/COEP necessários ao cliente WebAssembly com pthreads.
+6. Testes de login, movimento, chat, combate, inventário, desconexão e reconexão.
 
-Depois de o motor web estar instalado num endereço próprio, configurar em `web-client-config.js`:
+O browser não liga diretamente a sockets TCP. O cliente web usa WebSocket e um proxy/bridge para chegar ao serviço de jogo. Não expor as portas do servidor nem usar credenciais de teste em produção.
 
-- `TIBIA_WEB_CLIENT_URL`: URL relativo ou absoluto do entrypoint do cliente web compilado.
-- `TIBIA_GAME_WSS_URL`: endpoint WSS público do bridge de jogo.
+## Próximo requisito
 
-Não colocar credenciais, tokens privados ou chaves secretas em ficheiros JavaScript públicos. O botão de convidado permanece desativado até existir autenticação segura no backend.
-
-## Segurança e licenças
-
-Auditar a licença do servidor, do cliente, do bridge e de cada dependência antes de publicar. Não incluir sprites, mapas, sons, fontes ou outros recursos proprietários do Tibia sem autorização. Não expor portas administrativas nem credenciais de teste.
+Precisamos do pacote ZIP de dados do cliente (ou de um diretório de cliente OTClient Redemption que o utilizador tenha direito a usar) para preparar a configuração do nosso mundo. Não incluir sprites, mapas, sons ou outros ficheiros proprietários do Tibia sem autorização.
 
 ## Estado
 
-**Frontend de entrada criado. Cliente de jogo, servidor TFS, bridge WSS e base de dados ainda não instalados nem publicados.**
+**Página do nosso site ligada ao OTClient Web modular. Demonstração externa disponível. Pacote de cliente, servidor TFS, WSS, base de dados e login de convidado ainda não configurados; portanto, o nosso mundo ainda não está jogável.**
