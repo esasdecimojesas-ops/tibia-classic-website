@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17130f">
-  <meta name="description" content="Entra no Tibia Classic através do navegador.">
+  <meta name="description" content="Entra no Tibia Classic através do navegador, sem criar conta.">
   <title>Jogar no Navegador — Tibia Classic</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,15 +19,18 @@
     .game-shell{max-width:1100px;margin:auto;border:1px solid #80613a;background:#100d0a;box-shadow:0 24px 70px #0008}
     .game-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 19px;background:#282016;border-bottom:1px solid #59452e;color:#d8c6a9;font-size:11px;letter-spacing:1px}
     .game-screen{min-height:430px;display:grid;place-items:center;padding:35px;background:radial-gradient(ellipse at center,#34291d 0,#17130f 68%);text-align:center}
-    .game-placeholder{max-width:570px}
+    .game-placeholder{max-width:590px}
     .game-emblem{width:76px;height:76px;margin:0 auto 25px;border:1px solid #a77b45;display:grid;place-items:center;color:#d6b477;font:700 29px Cinzel,serif;transform:rotate(45deg)}
     .game-emblem span{transform:rotate(-45deg)}
     .game-placeholder h2{font:600 clamp(1.5rem,3vw,2.1rem) Cinzel,serif;color:#f1e4ce;margin:18px 0}
     .game-placeholder p{font-size:13px;line-height:1.8;color:#b8aa96}
     .play-status{display:inline-block;margin:8px 0 15px;padding:8px 12px;border:1px solid #80613a;color:#e3c58f;font-size:10px;font-weight:700;letter-spacing:1.5px}
     .play-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .play-disabled{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;border:1px solid #80613a;background:#49351f;color:#c5a77a;font:700 11px Inter,sans-serif;letter-spacing:.8px;opacity:.72;cursor:not-allowed}
     .play-secondary{display:inline-flex;align-items:center;padding:14px 18px;border:1px solid #80613a;color:#dfc89f;font-size:11px;letter-spacing:.8px}
     .play-disclaimer{max-width:850px;margin:24px auto 0;color:#8f8271;text-align:center;font-size:11px;line-height:1.8}
+    .guest-features{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:20px;color:#c8b99f;font-size:11px}
+    .guest-features span:before{content:"✓";color:#d4ad70;margin-right:7px}
     @media(max-width:650px){.play-main{padding:45px 5vw 65px}.game-screen{min-height:380px;padding:24px}.game-toolbar{font-size:9px}}
   </style>
 </head>
@@ -41,26 +44,27 @@
   </header>
   <main class="play-main">
     <div class="play-heading">
-      <div class="section-kicker">TIBIA CLASSIC · CLIENTE WEB</div>
-      <h1>A tua aventura<br><em>no navegador.</em></h1>
-      <p>Estamos a preparar o acesso ao Tibia Classic diretamente pela web, sem instalação do cliente tradicional.</p>
+      <div class="section-kicker">TIBIA CLASSIC · ACESSO RÁPIDO</div>
+      <h1>Entra na aventura<br><em>sem criar conta.</em></h1>
+      <p>A nossa experiência será simples: abres o site, carregas em jogar e entras diretamente no mundo. Sem formulários, sem palavra-passe e sem escolher personagem.</p>
     </div>
-    <section class="game-shell" aria-label="Área de jogo no navegador">
-      <div class="game-toolbar"><span>TIBIA CLASSIC · WEB CLIENT</span><span>ACESSO EM PREPARAÇÃO</span></div>
+    <section class="game-shell" aria-label="Entrada no Tibia Classic">
+      <div class="game-toolbar"><span>TIBIA CLASSIC · INSTANT WAR</span><span>ACESSO DE CONVIDADO EM PREPARAÇÃO</span></div>
       <div class="game-screen">
         <div class="game-placeholder">
           <div class="game-emblem"><span>TC</span></div>
-          <span class="play-status">CLIENTE WEB AINDA NÃO LIGADO</span>
-          <h2>O portal está a ser construído</h2>
-          <p>Esta será a área onde o cliente do jogo irá abrir. Antes de poderes jogar, precisamos de integrar uma versão WebAssembly compatível, configurar a ligação WebSocket segura e ligá-la ao servidor Tibia Classic.</p>
+          <span class="play-status">ENTRADA AUTOMÁTICA PLANEADA</span>
+          <h2>A tua personagem espera por ti</h2>
+          <p>Ao entrar, o servidor irá criar uma personagem temporária de nível 200, atribuir-lhe uma das duas equipas e entregar o equipamento inicial. Não precisas de criar conta nem escolher personagem.</p>
+          <div class="guest-features"><span>Nível 200</span><span>Red ou Blue</span><span>Equipamento inicial</span></div>
           <div class="play-actions">
-            <a class="button button-gold" href="worlds.html">Ver mundos <span>→</span></a>
-            <a class="play-secondary" href="account.html">Área de conta</a>
+            <button class="play-disabled" type="button" disabled aria-disabled="true">JOGAR COMO CONVIDADO · EM BREVE</button>
+            <a class="play-secondary" href="worlds.html">Ver mundos</a>
           </div>
         </div>
       </div>
     </section>
-    <p class="play-disclaimer">Esta página é, por enquanto, a estrutura visual do portal. Ainda não permite iniciar sessão nem jogar. Não introduzas aqui palavras-passe: a autenticação só será ativada quando o backend seguro estiver instalado.</p>
+    <p class="play-disclaimer">Esta é a primeira etapa visual do acesso de convidado. O botão só será ativado quando instalarmos o servidor, o sistema de sessões temporárias e o cliente WebSocket do jogo. Ainda não é possível jogar nesta página.</p>
   </main>
   <footer class="footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">TC</span><span class="brand-name">TIBIA <b>CLASSIC</b><small>ADVENTURE AWAITS</small></span></a><p>Projeto independente, inspirado nos MMORPGs clássicos. Não afiliado à CipSoft GmbH nem ao Tibia oficial.</p><span>© 2026 TIBIA CLASSIC · TODOS OS DIREITOS RESERVADOS</span></footer>
   <script src="script.js"></script>
