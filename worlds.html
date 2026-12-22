@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="Escolhe o teu mundo no Tibia Classic: Classic War ou Instant War.">
+  <title>Escolher Mundo — Tibia Classic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .worlds-main{min-height:75vh;padding:72px 7vw 90px;background:radial-gradient(ellipse at 50% 0%,#45301b 0,transparent 55%),#17130f}
+    .worlds-heading{text-align:center;max-width:760px;margin:0 auto 48px}
+    .worlds-heading h1{font:700 clamp(2.4rem,6vw,4.6rem) Cinzel,serif;color:#f4ead7;margin:16px 0}
+    .worlds-heading h1 em{color:#c79b54;font-style:normal}
+    .worlds-heading p{color:#b8aa96;line-height:1.7}
+    .world-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+    .world-card{position:relative;overflow:hidden;border:1px solid #6b5436;background:linear-gradient(145deg,#292117,#17130f 72%);padding:32px;min-height:390px;display:flex;flex-direction:column}
+    .world-card.instant{border-color:#76504b;background:linear-gradient(145deg,#30201d,#17130f 72%)}
+    .world-kicker{font-size:.7rem;letter-spacing:.18em;color:#c9a76d;font-weight:700}
+    .world-card h2{font:700 clamp(1.7rem,3vw,2.4rem) Cinzel,serif;color:#f4ead7;margin:14px 0}
+    .world-card p{color:#b8aa96;line-height:1.65}
+    .world-features{padding-left:19px;color:#ded0bb;line-height:2;margin:14px 0 24px}
+    .world-status{display:inline-flex;align-self:flex-start;border:1px solid #806c4b;color:#e3c58f;padding:7px 10px;font-size:.68rem;letter-spacing:.12em;font-weight:700;margin-bottom:12px}
+    .world-card.instant .world-status{border-color:#8b514b;color:#e4a29a}
+    .world-action{margin-top:auto;display:inline-flex;justify-content:center;align-items:center;gap:12px;padding:14px 18px;background:#a77b3f;color:#17130f;text-decoration:none;font-weight:800;letter-spacing:.06em}
+    .world-action.disabled{background:#40382d;color:#b8aa96;cursor:not-allowed}
+    .world-note{max-width:900px;margin:34px auto 0;text-align:center;color:#8f8271;font-size:.82rem;line-height:1.7}
+    @media(max-width:760px){.world-grid{grid-template-columns:1fr}.world-card{min-height:0;padding:25px}.worlds-main{padding:48px 6vw 64px}}
+  </style>
+</head>
+<body>
+  <div class="top-line"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Tibia Classic início"><span class="brand-mark">TC</span><span class="brand-name">TIBIA <b>CLASSIC</b><small>ADVENTURE AWAITS</small></span></a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main-nav"><a href="index.html">Início</a><a class="active" href="worlds.html">Mundos</a><a href="index.html#noticias">Notícias</a><a href="account.html">Conta</a></nav>
+    <a class="header-button" href="account.html">Criar conta <span>↗</span></a>
+  </header>
+  <main class="worlds-main">
+    <div class="worlds-heading">
+      <div class="section-kicker">TIBIA CLASSIC · ESCOLHE A TUA EXPERIÊNCIA</div>
+      <h1>Dois mundos.<br><em>Duas guerras.</em></h1>
+      <p>Escolhe como queres viver o Tibia Classic. Cada mundo terá personagens, progresso e classificações independentes.</p>
+    </div>
+    <section class="world-grid" aria-label="Mundos disponíveis">
+      <article class="world-card">
+        <span class="world-kicker">MUNDO 01 · PROGRESSÃO</span>
+        <h2>Classic War</h2>
+        <span class="world-status">EM DESENVOLVIMENTO</span>
+        <p>Começa desde o início, evolui a tua personagem, treina as tuas skills, caça criaturas e prepara-te para as guerras.</p>
+        <ul class="world-features"><li>Progressão normal</li><li>Caça, loot e treino</li><li>Guilds e guerras PvP</li><li>Personagens independentes</li></ul>
+        <span class="world-action disabled" aria-disabled="true">BREVEMENTE</span>
+      </article>
+      <article class="world-card instant">
+        <span class="world-kicker">MUNDO 02 · COMBATE INSTANTÂNEO</span>
+        <h2>Instant War</h2>
+        <span class="world-status">EM DESENVOLVIMENTO</span>
+        <p>Entra diretamente na batalha com nível 200, escolhe uma vocação e luta pela tua equipa.</p>
+        <ul class="world-features"><li>Nível inicial 200</li><li>Knight, Paladin, Sorcerer e Druid</li><li>Equipamento inicial igual para todos</li><li>Red Team contra Blue Team</li><li>Zonas de guerra PvP e rankings</li></ul>
+        <span class="world-action disabled" aria-disabled="true">BREVEMENTE</span>
+      </article>
+    </section>
+    <p class="world-note">Os mundos ainda não estão abertos para jogar. Esta página apresenta os modos planeados; o acesso será ativado depois da instalação e dos testes dos servidores no VPS.</p>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">TC</span><span class="brand-name">TIBIA <b>CLASSIC</b><small>ADVENTURE AWAITS</small></span></a><p>Projeto independente, inspirado nos MMORPGs clássicos. Não afiliado à CipSoft GmbH nem ao Tibia oficial.</p><span>© 2026 TIBIA CLASSIC · TODOS OS DIREITOS RESERVADOS</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
