@@ -2,43 +2,89 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Campo de Batalha — Tibia Classic</title>
+<title>Tibia Classic — Cidade Inicial</title>
 <style>
-:root{color-scheme:dark;--gold:#d5b36a;--panel:#171912}*{box-sizing:border-box}body{margin:0;background:#10130f;color:#eee;font-family:Inter,Arial,sans-serif}.top{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;background:#171912;border-bottom:1px solid #55452b;gap:12px;flex-wrap:wrap}.brand{font-family:Georgia,serif;letter-spacing:2px;color:#e5c783;font-weight:bold}.top a{color:#e5c783;text-decoration:none}.hud{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pill{padding:7px 11px;background:#24271e;border:1px solid #4a4937;border-radius:6px;font-size:13px}.pill b{color:#e6c77e}.wrap{max-width:1250px;margin:auto;padding:16px}.help{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px;color:#c9c5b7;font-size:13px}.help strong{color:#e7ca83}canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#253c2b;border:2px solid #75603b;border-radius:8px;box-shadow:0 12px 40px #0009;touch-action:none}.bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:#a9aa9b;font-size:12px}.bar{height:8px;width:120px;background:#4b2222;border-radius:8px;overflow:hidden;display:inline-block;vertical-align:middle}.bar i{display:block;height:100%;background:#c84b42;width:100%}button{background:#5b4324;color:#fff0c8;border:1px solid #b18b4d;padding:8px 13px;border-radius:5px;cursor:pointer}button:hover{background:#76582e}@media(max-width:600px){.wrap{padding:8px}.top{padding:10px}.help{font-size:12px}}
+*{box-sizing:border-box}body{margin:0;background:#171713;color:#d8d0b9;font:13px Verdana,Arial,sans-serif}.top{height:48px;background:#28271f;border-bottom:2px solid #675638;display:flex;align-items:center;justify-content:space-between;padding:0 16px}.brand{color:#e2c47d;font:bold 16px Georgia;text-decoration:none;letter-spacing:1px}.top a:last-child{color:#d9bd7a;text-decoration:none}.layout{max-width:1180px;margin:14px auto;padding:0 10px;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:10px}.main{min-width:0}.gameframe{background:#37352c;border:3px solid #766443;padding:5px;box-shadow:0 5px 20px #0009}.screen{position:relative;background:#141810;border:2px solid #171713}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}.status{background:#24241e;border:2px solid #62543b;padding:8px;margin-top:6px;min-height:44px;color:#d5cba9;line-height:1.45}.side{display:flex;flex-direction:column;gap:8px}.panel{background:#343229;border:2px solid #766443;padding:8px;box-shadow:inset 0 0 0 1px #171713}.panel h3{margin:0 0 8px;color:#e3c77e;font: bold 13px Georgia;border-bottom:1px solid #756343;padding-bottom:5px}.stat{display:flex;justify-content:space-between;margin:5px 0}.meter{height:12px;background:#171713;border:1px solid #6a624d;margin:4px 0 8px}.meter i{display:block;height:100%;width:100%;background:#a52f2a}.meter.mana i{background:#315c9b}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.slot{height:39px;background:#22221d;border:2px solid #76694d;display:grid;place-items:center;color:#a89c7e;font-size:19px}.slot small{font-size:9px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}.actions button{background:#51452f;color:#f1dfb3;border:1px solid #a68a51;padding:7px 4px;cursor:pointer;font-size:11px}.actions button:hover{background:#71603d}.hint{font-size:11px;color:#b8ae91;line-height:1.5}.chat{margin-top:8px;background:#24241e;border:2px solid #62543b;padding:8px;min-height:85px}.chat b{color:#d9bd7a}.bottom{max-width:1180px;margin:0 auto 18px;padding:0 10px;color:#928a75;font-size:11px}@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}.top{padding:0 9px}.brand{font-size:13px}}@media(max-width:430px){.side{grid-template-columns:1fr}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="ranked.html">TIBIA CLASSIC · RANKED 5V5</a><div class="hud"><span class="pill">EQUIPA <b>RED</b></span><span class="pill">NÍVEL <b id="level">1</b></span><span class="pill">VIDA <span class="bar"><i id="hpbar"></i></span> <b id="hp">100</b></span><button id="reset">Recomeçar</button></div></header>
-<main class="wrap"><div class="help"><span><strong>W A S D</strong> mover · <strong>ESPAÇO</strong> atacar · <strong>SHIFT</strong> correr</span><span id="status">Explora o mapa e aproxima-te dos alvos vermelhos.</span></div><canvas id="game" width="1600" height="1000" aria-label="Mapa jogável top-down"></canvas><div class="bottom"><span>Protótipo local para um jogador — ainda sem servidor ou outros jogadores online.</span><span>Destrói os guardas de treino para ganhar experiência.</span></div></main>
+<header class="top"><a class="brand" href="index.html">TIBIA CLASSIC</a><a href="ranked.html">Ranked 5v5</a></header>
+<div class="layout">
+<main class="main">
+ <div class="gameframe"><div class="screen"><canvas id="world" width="800" height="544" aria-label="Cidade inicial de Tibia Classic"></canvas></div></div>
+ <div class="status" id="message"><b>Bem-vindo a Thais.</b> Explora a cidade e fala com os habitantes. Usa as setas ou W A S D para caminhar.</div>
+ <div class="chat" id="chat"><b>Server Log</b><br>Bem-vindo ao Tibia Classic. Esta é uma demonstração local.</div>
+</main>
+<aside class="side">
+ <section class="panel"><h3>Character</h3><div class="stat"><span>Nome:</span><b>Novice</b></div><div class="stat"><span>Level:</span><b id="level">8</b></div><div class="stat"><span>Hit points:</span><b id="hp">185 / 185</b></div><div class="meter"><i id="hpbar"></i></div><div class="stat"><span>Mana:</span><b>60 / 60</b></div><div class="meter mana"><i></i></div><div class="stat"><span>Experience:</span><b id="xp">420</b></div><div class="stat"><span>Gold:</span><b id="gold">25</b></div></section>
+ <section class="panel"><h3>Inventory</h3><div class="slots"><div class="slot">🪖</div><div class="slot">🛡</div><div class="slot">⚔</div><div class="slot">🧥</div><div class="slot">🧪</div><div class="slot">🪙</div><div class="slot">⌑</div><div class="slot">⌑</div></div><p class="hint">Equipamento inicial de demonstração.</p></section>
+ <section class="panel"><h3>Controlos</h3><div class="hint">W A S D / setas — caminhar<br>ESPAÇO — falar / interagir<br>CTRL — atacar criatura<br>SHIFT — caminhar mais depressa</div><div class="actions" style="margin-top:8px"><button id="talk">Falar / Usar</button><button id="attack">Atacar</button><button id="center">Centrar</button><button id="reset">Recomeçar</button></div></section>
+</aside>
+</div>
+<div class="bottom">Protótipo de exploração inspirado no Tibia clássico 7.4/8.0. Ainda é local e individual: não tem servidor, contas nem outros jogadores online.</div>
 <script>
-(()=>{const c=document.getElementById('game'),ctx=c.getContext('2d'),W=c.width,H=c.height;let keys={},player,targets,xp=0,level=1,last=0,attack=0;
-const obstacles=[...Array.from({length:34},(_,i)=>({x:260+(i*173)%1080,y:100+(i*137)%800,r:18+(i*7)%16,type:i%3?'tree':'rock'})),{x:800,y:500,r:0,type:'none'}];
-function reset(){player={x:240,y:500,r:17,hp:100,face:0};targets=[{x:1320,y:500,hp:60,max:60,alive:true},{x:1120,y:300,hp:60,max:60,alive:true},{x:1120,y:700,hp:60,max:60,alive:true},{x:900,y:500,hp:60,max:60,alive:true}];xp=0;level=1;document.getElementById('status').textContent='Explora o mapa e aproxima-te dos alvos vermelhos.';updateHud()}
-function updateHud(){document.getElementById('level').textContent=level;document.getElementById('hp').textContent=player.hp;document.getElementById('hpbar').style.width=player.hp+'%'}
-function lane(y){ctx.beginPath();ctx.moveTo(140,y);ctx.lineTo(1460,y);ctx.strokeStyle='#b9a477';ctx.lineWidth=82;ctx.stroke();ctx.strokeStyle='#76684d';ctx.lineWidth=3;ctx.setLineDash([22,20]);ctx.stroke();ctx.setLineDash([])}
-function drawTree(x,y,r){ctx.fillStyle='#18291d';ctx.beginPath();ctx.ellipse(x+5,y+8,r*1.1,r*.8,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#31573a';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#66845a';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#6b5030';ctx.fillRect(x-4,y+5,8,14)}
-function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#294331';ctx.fillRect(0,0,W,H);
-for(let i=0;i<90;i++){let x=(i*197)%W,y=(i*113)%H;ctx.fillStyle=i%2?'#304b35':'#263e2e';ctx.fillRect(x,y,30,18)}
-// river
-ctx.fillStyle='#315b69';ctx.beginPath();ctx.moveTo(720,0);ctx.bezierCurveTo(900,240,650,420,850,600);ctx.bezierCurveTo(1020,780,730,900,850,1000);ctx.lineTo(950,1000);ctx.bezierCurveTo(830,850,1120,760,940,570);ctx.bezierCurveTo(750,390,1000,220,820,0);ctx.fill();
-// lanes
-lane(180);lane(500);lane(820);ctx.fillStyle='#e2d0a1';ctx.font='bold 22px Arial';ctx.fillText('TOP LANE',90,110);ctx.fillText('MID LANE',90,430);ctx.fillText('BOT LANE',90,750);
-ctx.fillStyle='#1b3423';ctx.fillRect(50,350,240,300);ctx.fillStyle='#2e2020';ctx.fillRect(1310,350,240,300);
-ctx.fillStyle='#c94d40';ctx.fillRect(95,440,120,120);ctx.fillStyle='#efb7a5';ctx.font='bold 18px Arial';ctx.fillText('BASE RED',105,425);ctx.fillStyle='#477dc2';ctx.fillRect(1385,440,120,120);ctx.fillStyle='#b8d7f0';ctx.fillText('BASE BLUE',1380,425);
-ctx.fillStyle='#e7c77d';ctx.font='bold 25px Georgia';ctx.fillText('CRISTAL',112,510);ctx.fillText('CRISTAL',1400,510);
-// jungle regions
-ctx.fillStyle='#1c3224';ctx.fillRect(430,250,730,190);ctx.fillRect(430,570,730,190);ctx.fillStyle='#a8bd87';ctx.font='bold 20px Arial';ctx.fillText('SELVA NORTE',690,280);ctx.fillText('SELVA SUL',700,740);
-for(const o of obstacles)if(o.type!=='none')drawTree(o.x,o.y,o.r);
-// towers
-for(const x of [430,760,1080])for(const y of [180,500,820]){ctx.fillStyle='#b9a36c';ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();ctx.fillStyle='#5b4b32';ctx.fillRect(x-8,y-8,16,16)}
-// targets
-for(const t of targets)if(t.alive){ctx.fillStyle='#8c3431';ctx.beginPath();ctx.arc(t.x,t.y,20,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#f0a08a';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#271b18';ctx.fillRect(t.x-25,t.y-34,50,6);ctx.fillStyle='#d74b42';ctx.fillRect(t.x-25,t.y-34,50*t.hp/t.max,6)}
-// player
-ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.face);ctx.fillStyle='#d7c18d';ctx.beginPath();ctx.arc(0,0,player.r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#4d3525';ctx.lineWidth=4;ctx.stroke();ctx.fillStyle='#4e668b';ctx.fillRect(-10,-5,20,16);ctx.fillStyle='#f2dfb5';ctx.fillRect(7,-4,18,5);ctx.restore();
-ctx.fillStyle='#fff';ctx.font='14px Arial';ctx.fillText('TU',player.x-9,player.y-27);
+(()=> {
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),T=32,COLS=70,ROWS=55;
+const tiles=Array.from({length:ROWS},()=>Array(COLS).fill('grass'));
+const buildings=[],npcs=[],creatures=[];
+const set=(x,y,t)=>{if(tiles[y]&&tiles[y][x]!==undefined)tiles[y][x]=t};
+const rect=(x,y,w,h,t)=>{for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)set(xx,yy,t)};
+const building=(x,y,w,h,kind,name)=>{buildings.push({x,y,w,h,kind,name});rect(x,y,w,h,'floor');for(let xx=x;xx<x+w;xx++){set(xx,y,'wall');set(xx,y+h-1,'wall')}for(let yy=y;yy<y+h;yy++){set(x,yy,'wall');set(x+w-1,yy,'wall')}set(x+Math.floor(w/2),y+h-1,'door')};
+ // caminhos e praça
+rect(5,5,60,45,'grass');rect(7,22,56,5,'road');rect(31,7,6,40,'road');rect(23,18,22,14,'stone');
+ // muralha e portão da cidade
+for(let x=5;x<65;x++){set(x,5,'wall');set(x,49,'wall')}for(let y=5;y<50;y++){set(5,y,'wall');set(64,y,'wall')}for(let x=32;x<38;x++)set(x,49,'road');
+ // templo, lojas e estalagem
+building(27,10,12,8,'temple','Templo de Thais');building(12,18,8,8,'shop','Loja de armas');building(43,18,9,8,'shop','Loja de mantimentos');building(12,31,10,8,'inn','Estalagem');building(44,31,10,8,'shop','Loja de magia');
+ // telhados/ornamentos e fontes
+rect(30,21,8,8,'water');set(33,24,'stone');
+for(let x=8;x<62;x+=4){set(x,8,'tree');set(x,46,'tree')}
+for(let y=10;y<45;y+=4){set(8,y,'tree');set(61,y,'tree')}
+ // pequenas zonas verdes fora da praça
+for(let y=12;y<45;y++)for(let x=21;x<27;x++)if((x+y)%3===0)set(x,y,'grass');
+ // NPCs
+npcs.push({x:33,y:13,name:'Priest',role:'sacerdote',line:'Que o Eterno guie os teus passos. Recupera aqui as tuas forças.'},{x:16,y:21,name:'Argrim',role:'ferreiro',line:'Precisas de uma espada ou escudo? Ainda estou a preparar a minha loja.'},{x:47,y:21,name:'Lina',role:'mercadora',line:'Tenho mantimentos para viajantes. Traz algumas moedas quando a loja abrir.'},{x:17,y:34,name:'Tavern Keeper',role:'estalajadeiro',line:'Entra, viajante. Ouve os rumores das estradas e descansa um pouco.'},{x:48,y:34,name:'Mira',role:'maga',line:'A magia exige estudo e paciência. Um dia poderás aprender feitiços aqui.'});
+creatures.push({x:57,y:40,hp:40,alive:true,name:'Rat'});
+let player={x:33,y:27,dir:2,hp:185,gold:25},camera={x:0,y:0},lastMove=0,keys={},xp=420,level=8;
+const colors={grass:'#42613a',road:'#8b8064',stone:'#aaa084',floor:'#75664b',wall:'#51432f',door:'#a47b42',water:'#426c78',tree:'#294a2d'};
+function tile(x,y){return tiles[y]?.[x]||'grass'}
+function drawTile(x,y,type){let px=x*T,py=y*T;ctx.fillStyle=colors[type]||colors.grass;ctx.fillRect(px,py,T,T);
+if(type==='grass'){ctx.fillStyle='#547647';ctx.fillRect(px+5,py+7,3,2);ctx.fillRect(px+22,py+22,2,3)}
+if(type==='road'||type==='stone'){ctx.strokeStyle='#6b604b';ctx.lineWidth=1;ctx.strokeRect(px+1,py+1,T-2,T-2);ctx.fillStyle='#b4a98b';ctx.fillRect(px+7,py+9,2,2)}
+if(type==='wall'){ctx.fillStyle='#746044';ctx.fillRect(px+2,py+3,28,25);ctx.strokeStyle='#302a20';ctx.strokeRect(px+2,py+3,28,25);ctx.beginPath();ctx.moveTo(px+2,py+15);ctx.lineTo(px+30,py+15);ctx.stroke()}
+if(type==='door'){ctx.fillStyle='#704421';ctx.fillRect(px+7,py+3,18,29);ctx.strokeStyle='#d2aa62';ctx.strokeRect(px+7,py+3,18,29);ctx.fillStyle='#e4c078';ctx.fillRect(px+20,py+17,2,3)}
+if(type==='water'){ctx.fillStyle='#6d9aa0';ctx.fillRect(px+5,py+7,13,2);ctx.fillRect(px+17,py+22,9,2)}
+if(type==='tree'){ctx.fillStyle='#5b4127';ctx.fillRect(px+13,py+16,7,15);ctx.fillStyle='#24432a';ctx.fillRect(px+3,py+4,26,20);ctx.fillStyle='#3d6939';ctx.fillRect(px+7,py+1,18,20);ctx.fillStyle='#64864b';ctx.fillRect(px+10,py+5,5,4)}
 }
-function blocked(x,y){if(x<65||x>1535||y<35||y>965)return true;for(const o of obstacles){if(o.type==='none')continue;if(Math.hypot(x-o.x,y-o.y)<o.r+player.r-3)return true}return false}
-function tick(ts){let dt=Math.min((ts-last)/1000||0,.04);last=ts;let dx=(keys.d?1:0)-(keys.a?1:0),dy=(keys.s?1:0)-(keys.w?1:0);if(dx||dy){let l=Math.hypot(dx,dy);dx/=l;dy/=l;player.face=Math.atan2(dy,dx);let speed=keys.Shift?300:205,nx=player.x+dx*speed*dt,ny=player.y+dy*speed*dt;if(!blocked(nx,player.y))player.x=nx;if(!blocked(player.x,ny))player.y=ny}
-if(attack>0)attack-=dt;draw();requestAnimationFrame(tick)}
-function hit(){if(attack>0)return;attack=.35;let t=targets.filter(t=>t.alive&&Math.hypot(t.x-player.x,t.y-player.y)<85).sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y))[0];if(!t){document.getElementById('status').textContent='Não há alvo ao alcance. Aproxima-te de um guarda vermelho.';return}t.hp-=25;if(t.hp<=0){t.alive=false;xp+=50;level=Math.min(20,1+Math.floor(xp/100));document.getElementById('status').textContent='Alvo derrotado! +50 XP. Continua a explorar.'}else document.getElementById('status').textContent='Acertaste no guarda de treino!';updateHud()}
-window.addEventListener('keydown',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=true;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();if(e.code==='Space')hit()});window.addEventListener('keyup',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false});document.getElementById('reset').onclick=reset;reset();requestAnimationFrame(tick)})();
+function drawBuilding(b){let x=b.x*T,y=b.y*T,w=b.w*T,h=b.h*T;
+ctx.fillStyle=b.kind==='temple'?'#b8b09a':b.kind==='inn'?'#8a6546':'#9b7950';ctx.fillRect(x+5,y+5,w-10,h-10);
+ctx.fillStyle=b.kind==='temple'?'#6c6860':'#713d32';ctx.beginPath();ctx.moveTo(x-3,y+8);ctx.lineTo(x+w/2,y-19);ctx.lineTo(x+w+3,y+8);ctx.closePath();ctx.fill();
+ctx.fillStyle='#3b3025';ctx.fillRect(x+w/2-13,y+h-31,26,31);ctx.fillStyle='#d7bd7b';ctx.fillRect(x+w/2+7,y+h-16,3,3);
+ctx.fillStyle='#f0d99b';ctx.font='bold 11px Verdana';ctx.textAlign='center';ctx.fillText(b.name,x+w/2,y-23);ctx.textAlign='left';
+}
+function drawPerson(x,y,name,color,isPlayer=false,dir=2){let px=x*T,py=y*T;
+ctx.fillStyle='#15140f';ctx.fillRect(px+8,py+24,17,5);
+ctx.fillStyle=isPlayer?'#334d80':color;ctx.fillRect(px+8,py+12,17,14);
+ctx.fillStyle='#d4b28b';ctx.fillRect(px+10,py+3,13,12);
+ctx.fillStyle=isPlayer?'#e1d7c3':'#4b3525';ctx.fillRect(px+9,py+1,15,5);
+ctx.fillStyle='#201c16';if(dir===0)ctx.fillRect(px+10,py+7,3,2);else ctx.fillRect(px+19,py+7,3,2);
+if(isPlayer){ctx.fillStyle='#b8b8b0';ctx.fillRect(px+5,py+12,4,14);ctx.fillStyle='#c9a65e';ctx.fillRect(px+25,py+12,3,15)}
+ctx.fillStyle='#fff0c7';ctx.font='10px Verdana';ctx.textAlign='center';ctx.fillText(name,px+16,py-2);ctx.textAlign='left';
+}
+function draw(){ctx.fillStyle='#171810';ctx.fillRect(0,0,canvas.width,canvas.height);let sx=Math.max(0,Math.min(COLS-25,player.x-12)),sy=Math.max(0,Math.min(ROWS-17,player.y-8));camera={x:sx,y:sy};
+for(let y=0;y<17;y++)for(let x=0;x<25;x++)drawTile(sx+x,sy+y,tile(sx+x,sy+y));
+for(const b of buildings){if(b.x+b.w>sx&&b.x<sx+25&&b.y+b.h>sy&&b.y<sy+17)drawBuilding(b)}
+for(const n of npcs)drawPerson(n.x,n.y,n.name,'#9b7443');
+for(const c of creatures)if(c.alive)drawPerson(c.x,c.y,'Rat','#77766a');
+drawPerson(player.x,player.y,'Novice','#344c80',true,player.dir);
+}
+function blocked(x,y){let t=tile(x,y);if(['wall','tree','water','floor'].includes(t))return true;return buildings.some(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h&&t!=='door')}
+function say(msg){document.getElementById('message').innerHTML=msg;document.getElementById('chat').innerHTML='<b>Server Log</b><br>'+msg}
+function move(dx,dy){let nx=player.x+dx,ny=player.y+dy;player.dir=dx<0?0:dx>0?1:dy<0?3:2;if(!blocked(nx,ny)){player.x=nx;player.y=ny;draw()}}
+function interact(){let n=npcs.find(n=>Math.abs(n.x-player.x)+Math.abs(n.y-player.y)<=2);if(n){say('<b>'+n.name+':</b> '+n.line);return}let c=creatures.find(c=>c.alive&&Math.abs(c.x-player.x)+Math.abs(c.y-player.y)<=1);if(c){say('Um '+c.name+'! Usa CTRL para atacar.');return}say('Não há ninguém suficientemente perto para conversar. Aproxima-te de um NPC ou de uma porta.')}
+function attack(){let c=creatures.find(c=>c.alive&&Math.abs(c.x-player.x)+Math.abs(c.y-player.y)<=1);if(!c){say('Não há criaturas ao alcance. Sai pelo portão sul para encontrar ratos.');return}c.hp-=20;if(c.hp<=0){c.alive=false;xp+=25;document.getElementById('xp').textContent=xp;document.getElementById('gold').textContent=++player.gold;say('Derrotaste um rato! +25 experiência e +1 gold.')}else say('Acertaste no rato. Vida restante: '+c.hp);draw()}
+function keydown(e){let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys[k]=true;if(e.repeat)return;if(k===' '||k==='e')interact();if(k==='control')attack();if(k==='arrowup'||k==='w')move(0,-1);if(k==='arrowdown'||k==='s')move(0,1);if(k==='arrowleft'||k==='a')move(-1,0);if(k==='arrowright'||k==='d')move(1,0)}
+window.addEventListener('keydown',keydown);window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.getElementById('talk').onclick=interact;document.getElementById('attack').onclick=attack;document.getElementById('center').onclick=draw;document.getElementById('reset').onclick=()=>{player={x:33,y:27,dir:2,hp:185,gold:25};creatures[0].alive=true;creatures[0].hp=40;xp=420;document.getElementById('xp').textContent=xp;document.getElementById('gold').textContent=25;draw();say('Voltaste ao templo de Thais. Boa aventura!')};
+draw();
+})();
 </script></body></html>
